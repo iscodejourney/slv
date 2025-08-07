@@ -1,0 +1,35 @@
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const AnimatedBox = () => {
+  const boxRef = useRef(null);
+
+  useEffect(() => {
+    gsap.fromTo(
+      boxRef.current,
+      { x: -200, opacity: 0 }, // القيم الأولية (من)
+      { 
+        x: 200, opacity: 1, duration: 2, // القيم النهائية (إلى)
+        scrollTrigger: {
+          trigger: boxRef.current,
+          start: "top 80%",
+          end: "top 30%",
+          scrub: true,
+          markers: true, // لإظهار حدود التمرير (يمكن إزالتها)
+        }
+      }
+    );
+  }, []);
+
+  return (
+    <div style={{ height: "150vh", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
+      <h1>Scroll Down to Animate</h1>
+      <div ref={boxRef} style={{ width: 100, height: 100, backgroundColor: "red", marginTop: 100 }}></div>
+    </div>
+  );
+};
+
+export default AnimatedBox;
