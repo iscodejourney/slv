@@ -46,7 +46,7 @@ const App = () => {
           <Reviews />
           <Footer />
         </>
-      )}
+      )} 
     </div>
   )
 }
